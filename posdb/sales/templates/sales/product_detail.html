@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — POS Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo-section {
+            padding: 30px 24px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .nav-menu { flex-grow: 1; padding: 0 16px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; text-decoration: none;
+            color: var(--text-muted); font-weight: 500;
+            border-radius: 8px; margin-bottom: 4px;
+            transition: 0.2s;
+        }
+        .nav-item:hover, .nav-item.active { background: var(--primary-light); color: var(--primary); }
+
+        /* Main Layout */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-container { width: 100%; max-width: 1050px; }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 24px;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .back-btn:hover { color: var(--primary); transform: translateX(-4px); }
+
+        /* Product Hero Card */
+        .product-hero {
+            background: var(--white);
+            border-radius: 24px;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .image-side {
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+
+        .image-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-img-icon { font-size: 5rem; color: #cbd5e1; }
+
+        .details-side { padding: 45px; position: relative; }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .category-tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .price-hero {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--success);
+            line-height: 1;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-point label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .data-point span {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Stock Visuals */
+        .stock-container {
+            margin-top: 8px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .status-ok-fill { background: var(--success); width: 85%; }
+        .status-low-fill { background: var(--warning); width: 20%; }
+
+        .desc-text { 
+            color: var(--text-muted); 
+            line-height: 1.8; 
+            font-size: 1rem;
+            margin-top: 12px;
+        }
+
+        /* Actions */
+        .action-bar {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-group { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-edit { background: var(--primary); color: white; }
+        .btn-edit:hover { background: #4338ca; transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3); }
+
+        .btn-delete { color: var(--danger); background: #fef2f2; font-size: 0.9rem; }
+        .btn-delete:hover { background: var(--danger); color: white; }
+
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo-section">
+        <i class="fas fa-store"></i>
+        <span>POS KHMER</span>
+    </div>
+    <nav class="nav-menu">
+        <a href="/sales/products/" class="nav-item active"><i class="fas fa-box"></i> ផលិតផល</a>
+        <a href="/sales/orders/" class="nav-item"><i class="fas fa-shopping-cart"></i> ការបញ្ជាទិញ</a>
+        <a href="/admin/" class="nav-item"><i class="fas fa-user-shield"></i> ការកំណត់</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+    <div class="content-container">
+        <a href="/sales/products/" class="back-btn">
+            <i class="fas fa-chevron-left"></i> ត្រឡប់ទៅបញ្ជីទំនិញ
+        </a>
+
+        <div class="product-hero">
+            <div class="image-side">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="no-img-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="details-side">
+                <div class="header-row">
+                    <div>
+                        <span class="category-tag">{{ product.get_category_display }}</span>
+                        <h1 style="margin: 15px 0 0 0; font-size: 2.4rem; color: var(--text-main);">{{ product.name }}</h1>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">តំលៃរាយ</span>
+                        <div class="price-hero">${{ product.price }}</div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="data-point">
+                        <label><i class="fas fa-barcode"></i> Barcode / លេខបាកូដ</label>
+                        <span style="font-family: 'Monaco', monospace; letter-spacing: 1px;">{{ product.barcode|default:"---" }}</span>
+                    </div>
+                    
+                    <div class="data-point">
+                        <label><i class="fas fa-warehouse"></i> Inventory / ស្តុក</label>
+                        <div class="stock-container">
+                            {% if product.stock <= 5 %}
+                                <span style="color: var(--warning); font-weight: 800;">
+                                     ស្តុកទាប: {{ product.stock }} គ្រឿង
+                                </span>
+                                <div class="progress-bar"><div class="progress-fill status-low-fill"></div></div>
+                            {% else %}
+                                <span style="color: var(--success); font-weight: 800;">
+                                    ក្នុងស្តុក: {{ product.stock }} គ្រឿង
+                                </span>
+                                <div class="progress-bar"><div class="progress-fill status-ok-fill"></div></div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="data-point">
+                        <label>System Identifier</label>
+                        <span style="color: var(--text-muted);">REF#{{ product.pk|add:"1000" }}</span>
+                    </div>
+                    
+                    <div class="data-point">
+                        <label>Added On</label>
+                        <span>{{ product.created_at|date:"d F Y" }}</span>
+                    </div>
+                </div>
+
+                <div class="desc-section">
+                    <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Description / ការពិពណ៌នា</label>
+                    <p class="desc-text">{{ product.description|default:"មិនទាន់មានការពិពណ៌នាសម្រាប់ទំនិញនេះនៅឡើយទេ។" }}</p>
+                </div>
+
+                <div class="action-bar">
+                    <div class="btn-group">
+                        <a href="/admin/sales/product/{{ product.pk }}/change/" class="btn btn-edit">
+                            <i class="fas fa-pen-to-square"></i> កែប្រែព័ត៌មាន (Edit)
+                        </a>
+                    </div>
+                    
+                    <a href="#" class="btn btn-delete" onclick="return confirm('តើអ្នកពិតជាចង់លុបទំនិញនេះមែនទេ?')">
+                        <i class="fas fa-trash-can"></i> លុប
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
